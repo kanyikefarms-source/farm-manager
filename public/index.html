@@ -1,38 +1,49 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#2e7d32"><link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1f3a2d"><link rel="manifest" href="/manifest.json">
 <title>Farm Manager</title>
 <style>
-:root{--g:#2e7d32;--bg:#f4f7f2;--card:#fff;--tx:#1d2b1f;--mut:#6b7a6d;--bd:#dfe6dc;--red:#c62828}
-@media(prefers-color-scheme:dark){:root{--bg:#121a13;--card:#1b261c;--tx:#e8f0e8;--mut:#9ab09c;--bd:#2c3b2d}}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:70px}
-header{background:var(--g);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
-header b{font-size:18px}header small{opacity:.85}
-main{padding:14px;max-width:640px;margin:auto}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+:root{--g:#1f3a2d;--bg:#f4efe2;--card:#fffdf8;--tx:#1d2a22;--mut:#7a8478;--bd:#e7e0cf;--red:#c0392b;--pos:#2f7d4a}
+@media(prefers-color-scheme:dark){:root{--g:#4f8a5b;--bg:#111812;--card:#1b261e;--tx:#ecf2ea;--mut:#9fb3a2;--bd:#2c3b30;--pos:#6fcf8a}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:96px}
+header{padding:20px 18px 6px;display:flex;justify-content:space-between;align-items:flex-start;max-width:640px;margin:auto}
+h1{margin:0;font-size:32px;letter-spacing:-.5px}header small{color:var(--mut)}#out{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:8px 14px;font-size:13px}
+main{padding:12px 16px;max-width:640px;margin:auto}h3{margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px}
 .stat span{display:block;color:var(--mut);font-size:12px}.stat b{font-size:18px}
+.hero{background:#1f3a2d;color:#fff;border-radius:24px;padding:18px;margin-bottom:12px}.hero span{opacity:.8;font-size:13px}.hero b{font-size:30px;display:block;margin:4px 0}
 label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
-input,select,textarea{width:100%;padding:11px;border:1px solid var(--bd);border-radius:8px;font-size:16px;background:var(--card);color:var(--tx)}
-button{background:var(--g);color:#fff;border:0;border-radius:8px;padding:12px 16px;font-size:16px;width:100%;margin-top:14px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--bd);border-radius:14px;font-size:16px;background:var(--card);color:var(--tx)}
+button{background:var(--g);color:#fff;border:0;border-radius:16px;padding:14px 16px;font-size:16px;width:100%;margin-top:12px}
 button.s{background:none;color:var(--red);width:auto;padding:4px 8px;margin:0;font-size:13px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd)}
-nav a{flex:1;text-align:center;padding:12px 0;font-size:13px;color:var(--mut)}nav a.on{color:var(--g);font-weight:700}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);border-radius:24px 24px 0 0;padding:6px 6px 10px}
+nav a{flex:1;text-align:center;padding:6px 0;font-size:12px;color:var(--mut)}nav a span{display:block;font-size:20px}nav a.on{color:var(--g);font-weight:700}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.pos{color:var(--g)}.neg{color:var(--red)}.m{color:var(--mut);font-size:13px}
-.err{color:var(--red);font-size:14px;margin-top:8px}
+.pos{color:var(--pos)}.neg{color:var(--red)}.m{color:var(--mut);font-size:13px}.err{color:var(--red);font-size:14px;margin-top:8px}
+.chips{display:flex;gap:8px;margin-bottom:12px}.chip{padding:10px 16px;border-radius:20px;background:var(--card);border:1px solid var(--bd);font-size:14px}.chip.on{background:var(--g);color:#fff}
+.map{background:#e3d3a8;border-radius:26px;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;border-radius:18px;min-height:130px;padding:8px;overflow:hidden;color:#1d2a22}
+.tile.pen,.tile.house{background:#a3d58a}.tile.crop{background:repeating-linear-gradient(90deg,#7a4b2a 0 14px,#5f9a3c 14px 20px)}
+.pill{position:absolute;top:8px;left:8px;max-width:90%;background:#fffdf8;border-radius:12px;padding:3px 9px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.art{margin-top:34px;font-size:22px;line-height:1.15}.cnt{position:absolute;right:8px;bottom:6px;background:#fffdf8;border-radius:10px;padding:2px 9px;font-size:13px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;z-index:9}.sheet{background:var(--card);width:100%;max-width:640px;margin:auto;border-radius:26px 26px 0 0;padding:18px 18px 28px}
+@media print{header,nav,.np{display:none!important}body{padding:0}}
 </style></head><body>
-<header><div><b>🌾 Farm Manager</b><br><small id="who"></small></div><a id="out" style="display:none;color:#fff;font-size:14px">Log out</a></header>
+<header><div><h1>My Farm</h1><small id="who"></small></div><a id="out" style="display:none">Log out</a></header>
 <main id="v"></main><nav id="nav" style="display:none"></nav>
 <script>
 const $=s=>document.querySelector(s);
 const ugx=n=>'UGX '+Math.round(+n||0).toLocaleString('en-UG');
-const ICON={goat:'🐐',sheep:'🐑',chicken:'🐔',turkey:'🦃',crop:'🌱'};
-const LBL={eggs:'Eggs collected',mortality:'Deaths',birth:'Births / hatched',bought:'Animals bought',sold:'Animals sold',feed:'Feed bought',health:'Vaccine / medicine',expense:'Other expense',income:'Other income',planting:'Planting / seeds',activity:'Daily activity / task',harvest:'Harvest'};
+const ICON={goat:'🐐',sheep:'🐑',cow:'🐄',chicken:'🐔',turkey:'🦃',duck:'🦆',rabbit:'🐇',fish:'🐟',crop:'🌱'};
+const ic=k=>ICON[k]||'🐾';
+const LBL={eggs:'Eggs collected',mortality:'Deaths',birth:'Births / hatched',bought:'Animals bought',sold:'Animals sold',feed:'Feed bought',health:'Vaccine / medicine',expense:'Other expense',income:'Other income',planting:'Planting / seeds',activity:'Daily activity / task',harvest:'Harvest',milk:'Milk collected (litres)',weight:'Weight check (average kg)'};
 const MONEY={sold:1,income:1,bought:-1,feed:-1,health:-1,expense:-1,planting:-1};
-const FOR=k=>k==='crop'?['activity','planting','harvest','income','expense']:['eggs','mortality','birth','bought','sold','feed','health','activity','expense','income'].filter(t=>t!=='eggs'||k==='chicken'||k==='turkey');
+const EGG=['chicken','turkey','duck'],MILK=['cow','goat'];
+const FOR=k=>k==='crop'?['activity','planting','harvest','income','expense']:['eggs','milk','weight','mortality','birth','bought','sold','feed','health','activity','expense','income'].filter(t=>t==='eggs'?EGG.includes(k):t==='milk'?(MILK.includes(k)||!ICON[k]):true);
+const CAT={in:['Milk','Eggs','Crops','Animals sold','Other income'],out:['Feed','Vaccination / medicine','Labour / wages','Transport','Equipment','Utilities','Other expense']};
 let tok=localStorage.tok,me=JSON.parse(localStorage.me||'null'),tab='home',B=[];
 async function api(p,m='GET',b){
   const r=await fetch('/api/'+p,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:b?JSON.stringify(b):undefined});
@@ -53,36 +64,102 @@ function authView(setup){
   <button id="go">${setup?'Create account':'Log in'}</button><div class="err" id="e"></div></div>`;
   $('#go').onclick=async()=>{try{const d=await fetch('/api/'+(setup?'register-owner':'login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:setup?$('#n').value:'',username:$('#u').value,password:$('#p').value})}).then(async r=>{const j=await r.json();if(!r.ok)throw j.error;return j});
     tok=localStorage.tok=d.token;me=d.user;localStorage.me=JSON.stringify(me);boot()}catch(e){$('#e').textContent=e}}}
-function go(t){tab=t;const tabs=[['home','🏠 Home'],['add','➕ Record'],['log','📋 History'],['batches','🐐 Animals'],...(me.role==='owner'?[['team','👥 Team']]:[])];
-  $('#nav').innerHTML=tabs.map(([k,l])=>`<a class="${k===t?'on':''}" onclick="go('${k}')">${l}</a>`).join('');
-  ({home,add,log,batches,team})[t]().catch(e=>{if(e)$('#v').innerHTML='<div class="err">'+esc(e)+'</div>'})}
+function go(t){tab=t;const grp={farm:'farm',animals:'farm',crops:'farm',add:'add',money:'money',home:'home'}[t]||'more';
+  $('#nav').innerHTML=[['home','🏠','Home'],['farm','🌾','Farm'],['add','➕','Record'],['money','💰','Money'],['more','☰','More']].map(([k,i,l])=>`<a class="${k===grp?'on':''}" onclick="go('${k}')"><span>${i}</span>${l}</a>`).join('');
+  ({home,farm,add,money,more,reports,rem:reminders,stock,log,animals:batches,crops:()=>batches(true),team})[t]().catch(e=>{if(e)$('#v').innerHTML='<div class="err">'+esc(e)+'</div>'})}
+let pre=0;
+const chips=a=>`<div class="chips">${[['farm','🗺️ Overview'],['animals','🐐 Animals'],['crops','🌱 Crops']].map(([k,l])=>`<a class="chip ${k===a?'on':''}" onclick="go('${k}')">${l}</a>`).join('')}</div>`;
+async function farm(){B=await api('batches');const an=B.filter(b=>b.kind!=='crop'),cr=B.filter(b=>b.kind==='crop');
+  const pen=b=>`<div class="tile pen" onclick="zone(${b.id})"><span class="pill">${ic(b.kind)} ${esc(b.name)}</span><div class="art">${ic(b.kind).repeat(Math.min(Math.max(b.current,1),10))}</div><b class="cnt">${b.current}</b></div>`;
+  const cp=b=>`<div class="tile crop" onclick="zone(${b.id})"><span class="pill">🌱 ${esc(b.name)}</span></div>`;
+  $('#v').innerHTML=chips('farm')+`<div class="map"><div class="tile house"><span class="pill">🏠 Farm house</span><div class="art" style="font-size:44px">🏡</div></div>${cr.map(cp).join('')}${an.map(pen).join('')}</div><div class="card m" style="margin-top:12px">Tap an area to explore · ${cr.length} crop areas · ${an.length} animal groups · ${an.reduce((t,b)=>t+b.current,0)} animals</div>`}
+function zone(id){const b=B.find(x=>x.id===id),o=document.createElement('div'),crop=b.kind==='crop';o.className='ov';o.onclick=e=>{if(e.target===o)o.remove()};
+  o.innerHTML=`<div class="sheet"><div class="row"><h3 style="margin:0">${ic(b.kind)} ${esc(b.name)}</h3><button class="s" style="color:var(--mut)" onclick="this.closest('.ov').remove()">✕</button></div>
+  <div class="grid" style="margin-top:10px"><div class="stat"><span>${crop?'Type':'Animals now'}</span><b>${crop?'Crop':b.current}</b></div><div class="stat"><span>Next reminder</span><b>${b.next_due||'None'}</b></div><div class="stat"><span>Income (month)</span><b class="pos">${ugx(b.inc)}</b></div><div class="stat"><span>Expenses (month)</span><b class="neg">${ugx(b.exp)}</b></div></div>
+  <button onclick="pre=${id};this.closest('.ov').remove();go('add')">Record work</button><button style="background:var(--card);color:var(--tx);border:1px solid var(--bd)" onclick="pre=${id};this.closest('.ov').remove();go('money')">Add income / expense</button></div>`;document.body.appendChild(o)}
+async function more(){const it=[['reports','📊','Reports','Day, week, month and year'],['rem','🔔','Reminders','Vaccination and treatment dates'],['stock','🌾','Feed stock','Bags in and used'],['log','📋','History','Everything recorded'],...(me.role==='owner'?[['team','👥','Team','Employee logins']]:[])];
+  $('#v').innerHTML=it.map(([k,i,t,d])=>`<div class="card row" onclick="go('${k}')"><div><b>${i} ${t}</b><div class="m">${d}</div></div><span class="m">›</span></div>`).join('')+'<div class="card row" onclick="logout()"><b>↩️ Log out</b></div>'}
 async function home(){const s=await api('summary');B=await api('batches');
-  $('#v').innerHTML=`<div class="grid"><div class="stat"><span>Income this month</span><b class="pos">${ugx(s.income)}</b></div><div class="stat"><span>Expenses this month</span><b class="neg">${ugx(s.expense)}</b></div>
-  <div class="stat"><span>Profit this month</span><b class="${s.income>=s.expense?'pos':'neg'}">${ugx(s.income-s.expense)}</b></div><div class="stat"><span>Eggs (7 days) · Deaths</span><b>${s.eggs} · ${s.deaths}</b></div></div>
-  <h3>Your farm</h3>${B.length?B.map(b=>`<div class="card row"><div>${ICON[b.kind]} <b>${esc(b.name)}</b><div class="m">${b.kind}</div></div>${b.kind==='crop'?'':`<b style="font-size:22px">${b.current}</b>`}</div>`).join(''):'<div class="card m">No animals or crops yet. Open the Animals tab to add some.</div>'}`}
+  const an=B.filter(b=>b.kind!=='crop'),cr=B.filter(b=>b.kind==='crop');
+  const card=b=>`<div class="card row"><div>${ic(b.kind)} <b>${esc(b.name)}</b><div class="m">${b.kind}</div></div>${b.kind==='crop'?'':`<b style="font-size:22px">${b.current}</b>`}</div>`;
+  const bn=(s.due?`<div class="card" onclick="go('rem')" style="border-color:#e65100">🔔 ${s.due} reminder(s) due soon. Tap to open.</div>`:'')+(s.todayMoney?'':'<div class="card">💰 No income or expense recorded today yet.</div>')+(new Date().getDay()===0?`<div class="card" onclick="rp='week';rd=new Date().toISOString().slice(0,10);go('reports')">📊 It is Sunday. Tap to review this week: which sector lost money and what cost the most.</div>`:'');
+  $('#v').innerHTML=bn+`<div class="hero"><span>Profit this month</span><b>${ugx(s.income-s.expense)}</b><span>Income ${ugx(s.income)} · Expenses ${ugx(s.expense)}</span></div><div class="grid"><div class="stat"><span>Animals now</span><b>${an.reduce((t,b)=>t+b.current,0)}</b></div>
+  <div class="stat"><span>Eggs · Milk litres (7 days)</span><b>${s.eggs} · ${s.milk}</b></div><div class="stat"><span>Deaths (7 days)</span><b>${s.deaths}</b></div></div>
+  <h3>🐐 Animals</h3>${an.map(card).join('')||'<div class="card m">No animals yet. Open the Animals tab.</div>'}<h3>🌱 Crops</h3>${cr.map(card).join('')||'<div class="card m">No crops yet. Open the Crops tab.</div>'}`}
 async function add(){B=await api('batches');const today=new Date().toISOString().slice(0,10);
   $('#v').innerHTML=`<div class="card"><h3>Record today's work</h3><label>Which animals / crop?</label>
-  <select id="b">${B.map(b=>`<option value="${b.id}" data-k="${b.kind}">${ICON[b.kind]} ${esc(b.name)}</option>`).join('')||'<option value="">General (no group)</option>'}</select>
+  <select id="b">${B.map(b=>`<option value="${b.id}" data-k="${b.kind}">${ic(b.kind)} ${esc(b.name)}</option>`).join('')||'<option value="">General (no group)</option>'}</select>
   <label>What happened?</label><select id="t"></select><label id="ql">Number</label><input id="q" type="number" inputmode="numeric" min="0">
   <div id="am"><label>Amount (UGX)</label><input id="a" type="number" inputmode="numeric" min="0"></div>
   <label>Date</label><input id="d" type="date" value="${today}"><label>Notes</label><textarea id="nt" rows="2"></textarea>
   <button id="sv">Save</button><div class="err" id="e"></div></div>`;
   const fill=()=>{const k=$('#b').selectedOptions[0]?.dataset.k||'chicken';$('#t').innerHTML=FOR(k).map(t=>`<option value="${t}">${LBL[t]}</option>`).join('')};
-  const money=()=>{$('#am').style.display=MONEY[$('#t').value]?'':'none'};
-  $('#b').onchange=()=>{fill();money()};$('#t').onchange=money;fill();money();
+  const money=()=>{$('#am').style.display=MONEY[$('#t').value]?'':'none';$('#ql').textContent=({weight:'Average weight per animal (kg)',milk:'Litres',eggs:'Number of eggs',feed:'Bags / kg (optional)'})[$('#t').value]||'Number'};
+  $('#b').onchange=()=>{fill();money()};$('#t').onchange=money;fill();money();if(pre){$('#b').value=pre;fill();money();pre=0}
   $('#sv').onclick=async()=>{try{await api('entries','POST',{batch_id:$('#b').value,type:$('#t').value,qty:$('#q').value,amount:MONEY[$('#t').value]?$('#a').value:0,date:$('#d').value,note:$('#nt').value});go('log')}catch(e){$('#e').textContent=e}}}
 async function log(){const E=await api('entries');
-  $('#v').innerHTML=E.length?E.map(e=>`<div class="card"><div class="row"><b>${LBL[e.type]}${e.batch?' · '+esc(e.batch):''}</b>${me.role==='owner'?`<button class="s" onclick="del('entries',${e.id})">Delete</button>`:''}</div>
-  <div class="m">${e.date} · ${esc(e.who||'')}</div>${+e.qty?`<div>Qty: ${+e.qty}</div>`:''}${+e.amount?`<div class="${MONEY[e.type]>0?'pos':'neg'}">${MONEY[e.type]>0?'+':'-'}${ugx(e.amount)}</div>`:''}${e.note?`<div class="m">${esc(e.note)}</div>`:''}</div>`).join(''):'<div class="card m">Nothing recorded yet.</div>'}
+  $('#v').innerHTML=(me.role==='owner'?'<button onclick="exportCsv()">⬇️ Download all records (opens in Excel)</button>':'')+(E.length?E.map(e=>`<div class="card"><div class="row"><b>${esc(e.category||LBL[e.type])}${e.batch?' · '+esc(e.batch):''}</b>${me.role==='owner'?`<button class="s" onclick="del('entries',${e.id})">Delete</button>`:''}</div>
+  <div class="m">${e.date} · ${esc(e.who||'')}</div>${+e.qty?`<div>Qty: ${+e.qty}</div>`:''}${+e.amount?`<div class="${MONEY[e.type]>0?'pos':'neg'}">${MONEY[e.type]>0?'+':'-'}${ugx(e.amount)}</div>`:''}${e.note?`<div class="m">${esc(e.note)}</div>`:''}</div>`).join(''):'<div class="card m">Nothing recorded yet.</div>')}
+async function money(){const [f,E]=await Promise.all([api('finance'),api('entries')]);B=await api('batches');
+  const inc=f.filter(x=>x.flow==='in'),out=f.filter(x=>x.flow==='out'),sum=a=>a.reduce((t,x)=>t+ +x.total,0),today=new Date().toISOString().slice(0,10);
+  const opt=a=>a.map(b=>`<option value="${b.id}">${ic(b.kind)} ${esc(b.name)}</option>`).join('');
+  const rows=a=>a.map(x=>`<div class="row m"><span>${esc(LBL[x.cat]||x.cat)}</span><span>${ugx(x.total)}</span></div>`).join('')||'<div class="m">None yet</div>';
+  $('#v').innerHTML=`<div class="card"><h3>Add income or expense</h3><label>Type</label><select id="fl"><option value="out">Expense (money spent)</option><option value="in">Income (money received)</option></select>
+  <label>Category</label><select id="ct"></select><label>For which animals or crop? (needed for sector reports)</label><select id="bb"><option value="" disabled selected>Choose a group…</option><option value="general">General farm (shared costs)</option><optgroup label="Animals">${opt(B.filter(b=>b.kind!=='crop'))}</optgroup><optgroup label="Crops">${opt(B.filter(b=>b.kind==='crop'))}</optgroup></select>
+  <label>Amount (UGX)</label><input id="am" type="number" inputmode="numeric" min="0"><label>Quantity (optional: litres, trays, kg, bags, animals)</label><input id="qq" type="number" inputmode="numeric" min="0"><label>Date</label><input id="d" type="date" value="${today}"><label>Notes</label><textarea id="nt" rows="2"></textarea>
+  <button id="sv">Save</button><div class="err" id="e"></div></div>
+  <div class="card"><h3>This month</h3><b class="pos">Income ${ugx(sum(inc))}</b>${rows(inc)}<br><b class="neg">Expenses ${ugx(sum(out))}</b>${rows(out)}<br><b class="${sum(inc)>=sum(out)?'pos':'neg'}">Profit ${ugx(sum(inc)-sum(out))}</b></div>
+  <h3>Recent money records</h3>`+(E.filter(e=>MONEY[e.type]&&+e.amount).map(e=>`<div class="card row"><div><b>${esc(e.category||LBL[e.type])}</b><div class="m">${e.date}${e.batch?' · '+esc(e.batch):''} · ${esc(e.who||'')}</div>${+e.qty?`<div class="m">${+e.qty} units · about ${ugx(e.amount/e.qty)} each</div>`:''}</div><b class="${MONEY[e.type]>0?'pos':'neg'}">${MONEY[e.type]>0?'+':'-'}${ugx(e.amount)}</b></div>`).join('')||'<div class="card m">Nothing yet.</div>');
+  const fill=()=>{$('#ct').innerHTML=CAT[$('#fl').value].map(c=>`<option>${c}</option>`).join('')};$('#fl').onchange=fill;fill();if(pre){$('#bb').value=pre;pre=0}
+  $('#sv').onclick=async()=>{try{if(!$('#bb').value)throw 'Please choose which animals or crop this is for';await api('entries','POST',{type:$('#fl').value==='in'?'income':'expense',category:$('#ct').value,batch_id:$('#bb').value==='general'?'':$('#bb').value,amount:$('#am').value,qty:$('#qq').value,date:$('#d').value,note:$('#nt').value});go('money')}catch(e){$('#e').textContent=e}}}
 async function del(p,id){if(!confirm('Delete this?'))return;try{await api(p+'/'+id,'DELETE');go(tab)}catch(e){alert(e)}}
-async function batches(){B=await api('batches');
-  $('#v').innerHTML=(me.role==='owner'?`<div class="card"><h3>Add animals or crop</h3><label>Type</label><select id="k">${Object.keys(ICON).map(k=>`<option value="${k}">${ICON[k]} ${k}</option>`).join('')}</select>
-  <label>Name (e.g. Layers House 1, Boer goats, Maize plot A)</label><input id="n"><label>How many now? (leave 0 for crops)</label><input id="c" type="number" inputmode="numeric">
-  <button id="sv">Add</button><div class="err" id="e"></div></div>`:'')+B.map(b=>`<div class="card row"><div>${ICON[b.kind]} <b>${esc(b.name)}</b><div class="m">${b.kind==='crop'?'crop':b.current+' now'}</div></div>${me.role==='owner'?`<button class="s" onclick="del('batches',${b.id})">Delete</button>`:''}</div>`).join('');
-  if($('#sv'))$('#sv').onclick=async()=>{try{await api('batches','POST',{kind:$('#k').value,name:$('#n').value,count:$('#c').value});go('batches')}catch(e){$('#e').textContent=e}}}
+async function batches(crop){B=await api('batches');const L=B.filter(b=>(b.kind==='crop')===!!crop);
+  $('#v').innerHTML=chips(crop?'crops':'animals')+(me.role==='owner'?`<div class="card"><h3>${crop?'Add a crop':'Add animals'}</h3>`+(crop?'':`<label>Type</label><select id="k">${Object.keys(ICON).filter(k=>k!=='crop').map(k=>`<option value="${k}">${ICON[k]} ${k}</option>`).join('')}<option value="other">➕ Other (type your own)</option></select><input id="ko" placeholder="New animal, e.g. rabbit, camel" style="display:none;margin-top:8px">`)+`<label>Name (${crop?'e.g. Maize plot A, Banana garden':'e.g. Layers House 1, Boer goats'})</label><input id="n">`+(crop?'':`<label>How many now?</label><input id="c" type="number" inputmode="numeric">`)+`<button id="sv">Add</button><div class="err" id="e"></div></div>`:'')+(L.map(b=>`<div class="card row"><div>${ic(b.kind)} <b>${esc(b.name)}</b><div class="m">${b.kind==='crop'?'crop':b.current+' now'}</div></div>${me.role==='owner'?`<button class="s" onclick="del('batches',${b.id})">Delete</button>`:''}</div>`).join('')||`<div class="card m">Nothing here yet.</div>`);
+  if($('#k'))$('#k').onchange=()=>$('#ko').style.display=$('#k').value==='other'?'':'none';
+  if($('#sv'))$('#sv').onclick=async()=>{try{await api('batches','POST',{kind:crop?'crop':($('#k').value==='other'?$('#ko').value:$('#k').value),name:$('#n').value,count:crop?0:$('#c').value});go(crop?'crops':'animals')}catch(e){$('#e').textContent=e}}}
+let rp='day',rd=new Date().toISOString().slice(0,10);
+async function reports(){const r=await api('report?period='+rp+'&date='+rd);
+  const I=+r.cur.income,X=+r.cur.expense,P=I-X,PP=+r.prev.income-+r.prev.expense;
+  const G=r.groups.map(g=>({...g,income:+g.income,expense:+g.expense,profit:g.income-g.expense}));
+  const sum=k=>G.reduce((t,g)=>t+ +g[k],0),sec={};
+  G.forEach(g=>{const k=g.kind==='crop'?'crops':g.kind;(sec[k]=sec[k]||{name:k,income:0,expense:0,profit:0});sec[k].income+=g.income;sec[k].expense+=g.expense;sec[k].profit+=g.profit});
+  const wp=G.filter(g=>g.income||g.expense),best=[...wp].sort((a,b)=>b.profit-a.profit)[0],worst=[...wp].sort((a,b)=>a.profit-b.profit)[0],topx=r.cats.find(c=>c.flow==='out'),tips=[];
+  if(!r.acts.length)tips.push('No records for this period. Remind staff to record daily activity.');
+  if(best&&best.profit>0)tips.push(`✅ Most profitable: ${best.name} (${ugx(best.profit)})`);
+  if(worst&&worst.profit<0)tips.push(`⚠️ Losing money: ${worst.name} (${ugx(worst.profit)}). Review feed and other costs.`);
+  if(topx)tips.push(`💸 Biggest cost: ${LBL[topx.cat]||topx.cat} (${ugx(topx.total)})`);
+  if(sum('deaths'))tips.push(`🩺 ${sum('deaths')} death(s) recorded. Check health, feed and vaccination.`);
+  if(P||PP)tips.push(`${P>=PP?'📈 Profit is up':'📉 Profit is down'} compared with the previous ${rp} (${ugx(PP)}).`);
+  const row=(n,i,x,p)=>`<div class="card"><div class="row"><b>${esc(n)}</b><b class="${p>=0?'pos':'neg'}">${ugx(p)}</b></div><div class="m">Income ${ugx(i)} · Expenses ${ugx(x)}</div></div>`;
+  $('#v').innerHTML=`<div class="grid np" style="grid-template-columns:repeat(4,1fr)">${['day','week','month','year'].map(p=>`<button style="margin:0;padding:10px${p===rp?'':';background:var(--card);color:var(--tx);border:1px solid var(--bd)'}" onclick="rp='${p}';reports()">${p[0].toUpperCase()+p.slice(1)}</button>`).join('')}</div>
+  <label class="np">Pick any date in the period</label><input class="np" type="date" value="${rd}" onchange="rd=this.value;reports()">
+  <h3>${rp[0].toUpperCase()+rp.slice(1)} report: ${r.from}${r.from===r.to?'':' to '+r.to}</h3>
+  <div class="grid"><div class="stat"><span>Income</span><b class="pos">${ugx(I)}</b></div><div class="stat"><span>Expenses</span><b class="neg">${ugx(X)}</b></div><div class="stat"><span>Profit</span><b class="${P>=0?'pos':'neg'}">${ugx(P)}</b></div><div class="stat"><span>Records made</span><b>${r.acts.length}</b></div></div>
+  ${tips.length?`<div class="card"><b>Manager's notes</b>${tips.map(t=>`<div style="margin-top:6px">${t}</div>`).join('')}</div>`:''}
+  <h3>Profit by sector</h3>${Object.values(sec).sort((a,b)=>b.profit-a.profit).map(g=>row(g.name,g.income,g.expense,g.profit)).join('')||'<div class="card m">No money records.</div>'}
+  <h3>Profit by group</h3>${wp.sort((a,b)=>b.profit-a.profit).map(g=>row(ic(g.kind)+' '+g.name,g.income,g.expense,g.profit)).join('')||'<div class="card m">No money records.</div>'}
+  <h3>Production and stock</h3><div class="card">Eggs: ${sum('eggs')} · Milk: ${sum('milk')} L · Harvest: ${sum('harvest')} · Births: ${sum('births')} · Deaths: ${sum('deaths')}</div>
+  <h3>Money by category</h3><div class="card">${r.cats.map(c=>`<div class="row m"><span>${c.flow==='in'?'＋':'－'} ${esc(LBL[c.cat]||c.cat)}</span><span>${ugx(c.total)}</span></div>`).join('')||'None'}</div>
+  <h3>Recorded by</h3><div class="card">${r.staff.map(x=>`<div class="row m"><span>${esc(x.name)}</span><span>${x.n} records</span></div>`).join('')||'Nobody'}</div>
+  <h3>Everything that happened</h3>${r.acts.map(e=>`<div class="card"><b>${esc(e.category||LBL[e.type])}${e.batch?' · '+esc(e.batch):''}</b><div class="m">${e.date} · ${esc(e.who||'')}</div>${+e.qty?`<div>Qty: ${+e.qty}</div>`:''}${+e.amount?`<div>${MONEY[e.type]>0?'+':'-'}${ugx(e.amount)}</div>`:''}${e.note?`<div class="m">${esc(e.note)}</div>`:''}</div>`).join('')||'<div class="card m">Nothing recorded.</div>'}
+  <button class="np" onclick="window.print()">🖨️ Print / Save as PDF</button>`}
 async function team(){const U=await api('users');
   $('#v').innerHTML=`<div class="card"><h3>Add an employee</h3><label>Name</label><input id="n"><label>Username</label><input id="u" autocapitalize="none"><label>Password (6+ characters)</label><input id="p">
   <button id="sv">Create login</button><div class="err" id="e"></div></div>`+U.map(u=>`<div class="card row"><div><b>${esc(u.name)}</b><div class="m">${esc(u.username)} · ${u.role}</div></div>${u.role==='owner'?'':`<button class="s" onclick="del('users',${u.id})">Remove</button>`}</div>`).join('');
   $('#sv').onclick=async()=>{try{await api('users','POST',{name:$('#n').value,username:$('#u').value,password:$('#p').value});go('team')}catch(e){$('#e').textContent=e}}}
+async function exportCsv(){try{const r=await fetch('/api/export',{headers:{Authorization:'Bearer '+tok}});const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download='farm-records.csv';a.click()}catch(e){alert('Download failed')}}
+const grpOpt=()=>`<option value="">Whole farm / not specific</option><optgroup label="Animals">${B.filter(b=>b.kind!=='crop').map(b=>`<option value="${b.id}">${ic(b.kind)} ${esc(b.name)}</option>`).join('')}</optgroup><optgroup label="Crops">${B.filter(b=>b.kind==='crop').map(b=>`<option value="${b.id}">${ic(b.kind)} ${esc(b.name)}</option>`).join('')}</optgroup>`;
+async function reminders(){const R=await api('reminders');B=await api('batches');const own=me.role==='owner';
+  $('#v').innerHTML=(own?`<div class="card"><h3>Add a reminder</h3><label>What is due? (type or pick)</label><input id="rt" list="rl" placeholder="e.g. Vaccination, Deworming, Weeding"><datalist id="rl">${['Vaccination','Deworming','Treatment','Hoof trimming','Spraying crops','Weeding','Fertilizer','Harvest'].map(x=>`<option>${x}</option>`).join('')}</datalist>
+  <label>For which animals or crop?</label><select id="rb">${grpOpt()}</select><label>Due date</label><input id="rd2" type="date"><label>Repeat</label><select id="rr"><option value="0">Does not repeat</option><option value="7">Every week</option><option value="14">Every 2 weeks</option><option value="30">Every month</option><option value="90">Every 3 months</option><option value="180">Every 6 months</option><option value="365">Every year</option></select>
+  <button id="sv">Save reminder</button><div class="err" id="e"></div></div>`:'')+(R.map(r=>`<div class="card row"><div><b>${esc(r.title)}</b><div class="m">${r.batch?ic(r.kind)+' '+esc(r.batch)+' · ':''}${r.due} · <span class="${r.days<=0?'neg':''}">${r.days<0?'overdue by '+(-r.days)+' day(s)':r.days===0?'due today':'in '+r.days+' day(s)'}</span>${r.repeat_days?' · repeats every '+r.repeat_days+' days':''}</div></div><div><button class="s" style="color:var(--g)" onclick="rdone(${r.id})">Done</button>${own?`<button class="s" onclick="del('reminders',${r.id})">Delete</button>`:''}</div></div>`).join('')||'<div class="card m">No reminders. Add vaccination and treatment dates so nothing is missed.</div>');
+  if($('#sv'))$('#sv').onclick=async()=>{try{await api('reminders','POST',{title:$('#rt').value,batch_id:$('#rb').value,due:$('#rd2').value,repeat_days:$('#rr').value});go('rem')}catch(e){$('#e').textContent=e}}}
+async function rdone(id){try{await api('reminders/'+id+'/done','POST');go('rem')}catch(e){alert(e)}}
+async function stock(){const S=await api('stock');B=await api('batches');const today=new Date().toISOString().slice(0,10);
+  $('#v').innerHTML=`<div class="card"><h3>Feed stock in / out</h3><label>Feed or supply name</label><input id="si" list="sl" placeholder="e.g. Layers mash 50kg bag"><datalist id="sl">${S.balances.map(b=>`<option>${esc(b.item)}</option>`).join('')}</datalist>
+  <label>What happened?</label><select id="sd"><option value="in">Bought / received</option><option value="used">Used / fed to animals</option></select><label>Quantity (bags or kg)</label><input id="sq" type="number" inputmode="numeric" min="0"><label>For which group? (optional)</label><select id="sb">${grpOpt()}</select><label>Date</label><input id="sdt" type="date" value="${today}">
+  <button id="sv">Save</button><div class="err" id="e"></div></div><h3>In stock now</h3>${S.balances.map(b=>`<div class="card row"><b>${esc(b.item)}</b><b class="${+b.bal<=0?'neg':'pos'}" style="font-size:20px">${+b.bal}</b></div>`).join('')||'<div class="card m">No stock recorded yet.</div>'}
+  <h3>Recent movements</h3>${S.moves.map(m=>`<div class="card row"><div><b>${esc(m.item)}</b><div class="m">${m.date} · ${esc(m.who||'')}${m.batch?' · '+esc(m.batch):''}</div></div><div class="${m.qty>0?'pos':'neg'}">${m.qty>0?'+':''}${+m.qty}${me.role==='owner'?` <button class="s" onclick="del('stock',${m.id})">x</button>`:''}</div></div>`).join('')}`;
+  $('#sv').onclick=async()=>{try{await api('stock','POST',{item:$('#si').value,dir:$('#sd').value,qty:$('#sq').value,batch_id:$('#sb').value,date:$('#sdt').value});go('stock')}catch(e){$('#e').textContent=e}}}
 boot();
 </script></body></html>
