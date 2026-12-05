@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2e7d32"><link rel="manifest" href="/manifest.json">
+<title>Farm Manager</title>
+<style>
+:root{--g:#2e7d32;--bg:#f4f7f2;--card:#fff;--tx:#1d2b1f;--mut:#6b7a6d;--bd:#dfe6dc;--red:#c62828}
+@media(prefers-color-scheme:dark){:root{--bg:#121a13;--card:#1b261c;--tx:#e8f0e8;--mut:#9ab09c;--bd:#2c3b2d}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:70px}
+header{background:var(--g);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:18px}header small{opacity:.85}
+main{padding:14px;max-width:640px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.stat span{display:block;color:var(--mut);font-size:12px}.stat b{font-size:18px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--bd);border-radius:8px;font-size:16px;background:var(--card);color:var(--tx)}
+button{background:var(--g);color:#fff;border:0;border-radius:8px;padding:12px 16px;font-size:16px;width:100%;margin-top:14px}
+button.s{background:none;color:var(--red);width:auto;padding:4px 8px;margin:0;font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd)}
+nav a{flex:1;text-align:center;padding:12px 0;font-size:13px;color:var(--mut)}nav a.on{color:var(--g);font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pos{color:var(--g)}.neg{color:var(--red)}.m{color:var(--mut);font-size:13px}
+.err{color:var(--red);font-size:14px;margin-top:8px}
+</style></head><body>
+<header><div><b>🌾 Farm Manager</b><br><small id="who"></small></div><a id="out" style="display:none;color:#fff;font-size:14px">Log out</a></header>
+<main id="v"></main><nav id="nav" style="display:none"></nav>
+<script>
+const $=s=>document.querySelector(s);
+const ugx=n=>'UGX '+Math.round(+n||0).toLocaleString('en-UG');
+const ICON={goat:'🐐',sheep:'🐑',chicken:'🐔',turkey:'🦃',crop:'🌱'};
+const LBL={eggs:'Eggs collected',mortality:'Deaths',birth:'Births / hatched',bought:'Animals bought',sold:'Animals sold',feed:'Feed bought',health:'Vaccine / medicine',expense:'Other expense',income:'Other income',planting:'Planting / seeds',activity:'Daily activity / task',harvest:'Harvest'};
+const MONEY={sold:1,income:1,bought:-1,feed:-1,health:-1,expense:-1,planting:-1};
+const FOR=k=>k==='crop'?['activity','planting','harvest','income','expense']:['eggs','mortality','birth','bought','sold','feed','health','activity','expense','income'].filter(t=>t!=='eggs'||k==='chicken'||k==='turkey');
+let tok=localStorage.tok,me=JSON.parse(localStorage.me||'null'),tab='home',B=[];
+async function api(p,m='GET',b){
+  const r=await fetch('/api/'+p,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:b?JSON.stringify(b):undefined});
+  const d=await r.json().catch(()=>({}));
+  if(r.status===401&&tok){logout();throw 0}
+  if(!r.ok)throw d.error||'Something went wrong';return d}
+function logout(){localStorage.clear();tok=me=null;boot()}
+$('#out').onclick=logout;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function boot(){
+  if(!tok){const s=await fetch('/api/setup').then(r=>r.json());return authView(s.needsSetup)}
+  $('#who').textContent=me.name+' · '+me.role;$('#out').style.display='';$('#nav').style.display='flex';
+  B=await api('batches');go(tab)}
+function authView(setup){
+  $('#nav').style.display='none';$('#out').style.display='none';$('#who').textContent='';
+  $('#v').innerHTML=`<div class="card"><h3>${setup?'Create the owner account':'Log in'}</h3>
+  ${setup?'<label>Your name</label><input id="n">':''}<label>Username</label><input id="u" autocapitalize="none"><label>Password</label><input id="p" type="password">
+  <button id="go">${setup?'Create account':'Log in'}</button><div class="err" id="e"></div></div>`;
+  $('#go').onclick=async()=>{try{const d=await fetch('/api/'+(setup?'register-owner':'login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:setup?$('#n').value:'',username:$('#u').value,password:$('#p').value})}).then(async r=>{const j=await r.json();if(!r.ok)throw j.error;return j});
+    tok=localStorage.tok=d.token;me=d.user;localStorage.me=JSON.stringify(me);boot()}catch(e){$('#e').textContent=e}}}
+function go(t){tab=t;const tabs=[['home','🏠 Home'],['add','➕ Record'],['log','📋 History'],['batches','🐐 Animals'],...(me.role==='owner'?[['team','👥 Team']]:[])];
+  $('#nav').innerHTML=tabs.map(([k,l])=>`<a class="${k===t?'on':''}" onclick="go('${k}')">${l}</a>`).join('');
+  ({home,add,log,batches,team})[t]().catch(e=>{if(e)$('#v').innerHTML='<div class="err">'+esc(e)+'</div>'})}
+async function home(){const s=await api('summary');B=await api('batches');
+  $('#v').innerHTML=`<div class="grid"><div class="stat"><span>Income this month</span><b class="pos">${ugx(s.income)}</b></div><div class="stat"><span>Expenses this month</span><b class="neg">${ugx(s.expense)}</b></div>
+  <div class="stat"><span>Profit this month</span><b class="${s.income>=s.expense?'pos':'neg'}">${ugx(s.income-s.expense)}</b></div><div class="stat"><span>Eggs (7 days) · Deaths</span><b>${s.eggs} · ${s.deaths}</b></div></div>
+  <h3>Your farm</h3>${B.length?B.map(b=>`<div class="card row"><div>${ICON[b.kind]} <b>${esc(b.name)}</b><div class="m">${b.kind}</div></div>${b.kind==='crop'?'':`<b style="font-size:22px">${b.current}</b>`}</div>`).join(''):'<div class="card m">No animals or crops yet. Open the Animals tab to add some.</div>'}`}
+async function add(){B=await api('batches');const today=new Date().toISOString().slice(0,10);
+  $('#v').innerHTML=`<div class="card"><h3>Record today's work</h3><label>Which animals / crop?</label>
+  <select id="b">${B.map(b=>`<option value="${b.id}" data-k="${b.kind}">${ICON[b.kind]} ${esc(b.name)}</option>`).join('')||'<option value="">General (no group)</option>'}</select>
+  <label>What happened?</label><select id="t"></select><label id="ql">Number</label><input id="q" type="number" inputmode="numeric" min="0">
+  <div id="am"><label>Amount (UGX)</label><input id="a" type="number" inputmode="numeric" min="0"></div>
+  <label>Date</label><input id="d" type="date" value="${today}"><label>Notes</label><textarea id="nt" rows="2"></textarea>
+  <button id="sv">Save</button><div class="err" id="e"></div></div>`;
+  const fill=()=>{const k=$('#b').selectedOptions[0]?.dataset.k||'chicken';$('#t').innerHTML=FOR(k).map(t=>`<option value="${t}">${LBL[t]}</option>`).join('')};
+  const money=()=>{$('#am').style.display=MONEY[$('#t').value]?'':'none'};
+  $('#b').onchange=()=>{fill();money()};$('#t').onchange=money;fill();money();
+  $('#sv').onclick=async()=>{try{await api('entries','POST',{batch_id:$('#b').value,type:$('#t').value,qty:$('#q').value,amount:MONEY[$('#t').value]?$('#a').value:0,date:$('#d').value,note:$('#nt').value});go('log')}catch(e){$('#e').textContent=e}}}
+async function log(){const E=await api('entries');
+  $('#v').innerHTML=E.length?E.map(e=>`<div class="card"><div class="row"><b>${LBL[e.type]}${e.batch?' · '+esc(e.batch):''}</b>${me.role==='owner'?`<button class="s" onclick="del('entries',${e.id})">Delete</button>`:''}</div>
+  <div class="m">${e.date} · ${esc(e.who||'')}</div>${+e.qty?`<div>Qty: ${+e.qty}</div>`:''}${+e.amount?`<div class="${MONEY[e.type]>0?'pos':'neg'}">${MONEY[e.type]>0?'+':'-'}${ugx(e.amount)}</div>`:''}${e.note?`<div class="m">${esc(e.note)}</div>`:''}</div>`).join(''):'<div class="card m">Nothing recorded yet.</div>'}
+async function del(p,id){if(!confirm('Delete this?'))return;try{await api(p+'/'+id,'DELETE');go(tab)}catch(e){alert(e)}}
+async function batches(){B=await api('batches');
+  $('#v').innerHTML=(me.role==='owner'?`<div class="card"><h3>Add animals or crop</h3><label>Type</label><select id="k">${Object.keys(ICON).map(k=>`<option value="${k}">${ICON[k]} ${k}</option>`).join('')}</select>
+  <label>Name (e.g. Layers House 1, Boer goats, Maize plot A)</label><input id="n"><label>How many now? (leave 0 for crops)</label><input id="c" type="number" inputmode="numeric">
+  <button id="sv">Add</button><div class="err" id="e"></div></div>`:'')+B.map(b=>`<div class="card row"><div>${ICON[b.kind]} <b>${esc(b.name)}</b><div class="m">${b.kind==='crop'?'crop':b.current+' now'}</div></div>${me.role==='owner'?`<button class="s" onclick="del('batches',${b.id})">Delete</button>`:''}</div>`).join('');
+  if($('#sv'))$('#sv').onclick=async()=>{try{await api('batches','POST',{kind:$('#k').value,name:$('#n').value,count:$('#c').value});go('batches')}catch(e){$('#e').textContent=e}}}
+async function team(){const U=await api('users');
+  $('#v').innerHTML=`<div class="card"><h3>Add an employee</h3><label>Name</label><input id="n"><label>Username</label><input id="u" autocapitalize="none"><label>Password (6+ characters)</label><input id="p">
+  <button id="sv">Create login</button><div class="err" id="e"></div></div>`+U.map(u=>`<div class="card row"><div><b>${esc(u.name)}</b><div class="m">${esc(u.username)} · ${u.role}</div></div>${u.role==='owner'?'':`<button class="s" onclick="del('users',${u.id})">Remove</button>`}</div>`).join('');
+  $('#sv').onclick=async()=>{try{await api('users','POST',{name:$('#n').value,username:$('#u').value,password:$('#p').value});go('team')}catch(e){$('#e').textContent=e}}}
+boot();
+</script></body></html>
