@@ -44,6 +44,7 @@ const scope = async (req, res, next) => {
     req.user.role = u.role;
     const all = (u.role === 'owner' ? await q('select id from farms order by id') : await q('select farm_id as id from user_farms where user_id=$1 order by farm_id', [req.user.id])).map(r => r.id);
     if (!all.length) return res.status(403).json({ error: 'You have not been given access to any farm yet. Ask the owner.' });
+    req.allFarms = all;
     const hdr = req.headers['x-farm'];
     if (hdr === 'all' && u.role !== 'worker') { req.farms = all; req.farm = null; }
     else { req.farm = all.includes(+hdr) ? +hdr : all[0]; req.farms = [req.farm]; }
@@ -73,6 +74,12 @@ app.post('/api/farms', owner, h(async (req, res) => {
   const name = String(req.body.name || '').trim().slice(0, 60);
   if (!name) return res.status(400).json({ error: 'Enter a farm name' });
   res.json((await q('insert into farms(name) values($1) returning id,name', [name]))[0]);
+}));
+
+app.put('/api/farms/:id', owner, h(async (req, res) => {
+  const name = String(req.body.name || '').trim().slice(0, 60);
+  if (!name) return res.status(400).json({ error: 'Enter a farm name' });
+  await q('update farms set name=$1 where id=$2', [name, req.params.id]); res.json({ ok: 1 });
 }));
 
 // ---- team
