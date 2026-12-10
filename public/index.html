@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1f3a2d"><link rel="manifest" href="/manifest.json">
-<title>Farm Manager</title>
+<meta name="theme-color" content="#1b5e20"><link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
+<title>Green Horizon Farms</title>
 <style>
 :root{--g:#1f3a2d;--bg:#f4efe2;--card:#fffdf8;--tx:#1d2a22;--mut:#7a8478;--bd:#e7e0cf;--red:#c0392b;--pos:#2f7d4a}
 @media(prefers-color-scheme:dark){:root{--g:#4f8a5b;--bg:#111812;--card:#1b261e;--tx:#ecf2ea;--mut:#9fb3a2;--bd:#2c3b30;--pos:#6fcf8a}}
@@ -30,9 +30,9 @@ nav a{flex:1;text-align:center;padding:6px 0;font-size:12px;color:var(--mut)}nav
 .pill{position:absolute;top:8px;left:8px;max-width:90%;background:#fffdf8;border-radius:12px;padding:3px 9px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .art{margin-top:34px;font-size:22px;line-height:1.15}.cnt{position:absolute;right:8px;bottom:6px;background:#fffdf8;border-radius:10px;padding:2px 9px;font-size:13px}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;z-index:9}.sheet{background:var(--card);width:100%;max-width:640px;margin:auto;border-radius:26px 26px 0 0;padding:18px 18px 28px}
-@media print{header,nav,.np{display:none!important}body{padding:0}}
+.pb{display:none}@media print{header,nav,.np{display:none!important}body{padding:0}.pb{display:flex!important;align-items:center;gap:12px;margin-bottom:10px}}
 </style></head><body>
-<header><div><h1 id="ft">My Farm</h1><small id="who"></small><br><select id="fs" style="display:none;margin-top:6px;padding:8px 12px;width:auto"></select></div><a id="out" style="display:none">Log out</a></header>
+<header><div style="display:flex;gap:12px;align-items:center"><img src="/logo-badge.png" alt="Green Horizon Farms" width="54" height="54" style="border-radius:50%;flex:none"><div><h1 id="ft">Green Horizon Farms</h1><small id="who"></small><br><select id="fs" style="display:none;margin-top:6px;padding:8px 12px;width:auto"></select></div></div><a id="out" style="display:none">Log out</a></header>
 <main id="v"></main><nav id="nav" style="display:none"></nav>
 <script>
 const $=s=>document.querySelector(s);
@@ -74,8 +74,8 @@ async function boot(){
   fs.onchange=async()=>{if(fs.value==='new'){const n=prompt('Name of the new farm, e.g. Farm B');if(n){try{farmId=String((await api('farms','POST',{name:n})).id)}catch(e){alert(e)}}}else farmId=fs.value;localStorage.farm=farmId;boot()};
   B=await api('batches');go(tab)}
 function authView(setup){
-  $('#nav').style.display='none';$('#out').style.display='none';$('#fs').style.display='none';$('#ft').textContent='My Farm';$('#who').textContent='';
-  $('#v').innerHTML=`<div class="card"><h3>${setup?'Create the owner account':'Log in'}</h3>
+  $('#nav').style.display='none';$('#out').style.display='none';$('#fs').style.display='none';$('#ft').textContent='Green Horizon Farms';$('#who').textContent='';
+  $('#v').innerHTML=`<div style="text-align:center;margin:6px 0 14px"><div style="background:#fffdf8;border-radius:22px;padding:16px;display:inline-block"><img src="/logo-wordmark.png" alt="Green Horizon Farms" style="width:100%;max-width:260px"></div></div><div class="card"><h3>${setup?'Create the owner account':'Log in'}</h3>
   ${setup?'<label>Your name</label><input id="n">':''}<label>Username</label><input id="u" autocapitalize="none"><label>Password</label><input id="p" type="password">
   <button id="go">${setup?'Create account':'Log in'}</button><div class="err" id="e"></div></div>`;
   $('#go').onclick=async()=>{try{const d=await fetch('/api/'+(setup?'register-owner':'login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:setup?$('#n').value:'',username:$('#u').value,password:$('#p').value})}).then(async r=>{const j=await r.json();if(!r.ok)throw j.error;return j});
@@ -172,7 +172,7 @@ async function reports(){const r=await api('report?period='+rp+'&date='+rd);
   if(sum('deaths'))tips.push(`🩺 ${sum('deaths')} death(s) recorded. Check health, feed and vaccination.`);
   if(P||PP)tips.push(`${P>=PP?'📈 Profit is up':'📉 Profit is down'} compared with the previous ${rp} (${ugx(PP)}).`);
   const row=(n,i,x,p)=>`<div class="card"><div class="row"><b>${esc(n)}</b><b class="${p>=0?'pos':'neg'}">${ugx(p)}</b></div><div class="m">Income ${ugx(i)} · Expenses ${ugx(x)}</div></div>`;
-  $('#v').innerHTML=`<div class="grid np" style="grid-template-columns:repeat(4,1fr)">${['day','week','month','year'].map(p=>`<button style="margin:0;padding:10px${p===rp?'':';background:var(--card);color:var(--tx);border:1px solid var(--bd)'}" onclick="rp='${p}';reports()">${p[0].toUpperCase()+p.slice(1)}</button>`).join('')}</div>
+  $('#v').innerHTML=`<div class="pb"><img src="/logo-badge.png" width="60" height="60" style="border-radius:50%"><div><b style="font-size:20px">Green Horizon Farms</b><div class="m">Growing Today, Feeding Tomorrow.</div></div></div><div class="grid np" style="grid-template-columns:repeat(4,1fr)">${['day','week','month','year'].map(p=>`<button style="margin:0;padding:10px${p===rp?'':';background:var(--card);color:var(--tx);border:1px solid var(--bd)'}" onclick="rp='${p}';reports()">${p[0].toUpperCase()+p.slice(1)}</button>`).join('')}</div>
   <label class="np">Pick any date in the period</label><input class="np" type="date" value="${rd}" onchange="rd=this.value;reports()">
   <h3>${rp[0].toUpperCase()+rp.slice(1)} report: ${r.from}${r.from===r.to?'':' to '+r.to}</h3>
   <div class="grid"><div class="stat"><span>Income</span><b class="pos">${ugx(I)}</b></div><div class="stat"><span>Expenses</span><b class="neg">${ugx(X)}</b></div><div class="stat"><span>Profit</span><b class="${P>=0?'pos':'neg'}">${ugx(P)}</b></div><div class="stat"><span>Records made</span><b>${r.acts.length}</b></div></div>
